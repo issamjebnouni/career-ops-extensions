@@ -1,0 +1,8 @@
+# Copy to config/api-jobs.yml
+days: 14
+per_run: 2   # JSearch queries per run (free plan is about 200 a month)
+jsearch:
+  - { query: "AI engineer Luxembourg", country: "lu" }
+  - { query: "AI engineer LLM Germany", country: "de" }
+freehire:
+  - { q: "AI engineer", countries: "lu,fr,de,nl", work_mode: "onsite,hybrid" }

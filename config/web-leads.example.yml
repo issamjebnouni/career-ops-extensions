@@ -1,0 +1,7 @@
+# Copy to config/web-leads.yml
+days: 14
+results_per_query: 10
+linkedin_posts:   # public posts found through web search, no login
+  - "site:linkedin.com/posts hiring AI engineer relocation Europe {month} {year}"
+web_jobs:
+  - "AI engineer LLM RAG job apply Europe {month} {year}"

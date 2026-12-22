@@ -1,0 +1,15 @@
+diff --git a/providers/mycareersfuture.mjs b/providers/mycareersfuture.mjs
+index 5dc64c3a..ace81ca7 100644
+--- a/providers/mycareersfuture.mjs
++++ b/providers/mycareersfuture.mjs
+@@ -131,7 +131,9 @@ export function normalizeJob(r) {
+     || '',
+   ).trim();
+   const districts = Array.isArray(r.address && r.address.districts) ? r.address.districts : [];
+-  const location = districts.map((d) => d && d.location).filter(Boolean).join(', ');
++  // The API returns only district names ("Raffles Place", "Islandwide"); append the
++  // country so location_filter (always_allow: Singapore) does not drop every posting.
++  const location = [...districts.map((d) => d && d.location).filter(Boolean), 'Singapore'].join(', ');
+   const result = { title, url, company, location, id: String(id) };
+   const posted = Date.parse((r.metadata && r.metadata.newPostingDate) || '');
+   if (Number.isFinite(posted)) result.postedAt = posted;
